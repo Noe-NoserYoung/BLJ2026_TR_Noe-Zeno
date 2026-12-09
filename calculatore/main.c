@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include <windows.h>
 #include <conio.h>
-
 #include "rps.h"
 #include "nopt.h"
 #include "sopt.h"
@@ -68,10 +67,41 @@ int main(void) {
         system("cls");
 
         if (asw2 == '1') {
-            runNopt(); // Calls function from nopt.c
+            runNopt();
         }
         else if (asw2 == '2') {
-            runSopt(); // Calls function from sopt.c
+            printf("Spezial Operationen:\n");
+            printf("[1] Potenz\n");
+            printf("[2] Wurzel\n");
+            printf("[3] Fakultät\n");
+            char asw3 = _getch();
+
+            system("cls");
+
+            if (asw3 == '1') {
+                double basis;
+                int exponent;
+                printf("Basis eingeben: ");
+                scanf("%lf", &basis);
+                printf("Exponent eingeben: ");
+                scanf("%d", &exponent);
+                printf("Ergebnis: %.2lf\n", potenz(basis, exponent));
+            }
+            else if (asw3 == '2') {
+                double x;
+                printf("Zahl eingeben: ");
+                scanf("%lf", &x);
+                printf("Ergebnis: %.2lf\n", wurzel(x));
+            }
+            else if (asw3 == '3') {
+                double x;
+                printf("Zahl eingeben: ");
+                scanf("%lf", &x);
+                fakultaet(x);
+            }
+            else {
+                printf("Error: ungültige eingabe\n");
+            }
         }
         else {
             printf("Error: ungültige eingabe\n");
@@ -79,7 +109,7 @@ int main(void) {
     }
     else if (asw1 == '2') {
         printf("\n\n%c) Schere-Stein-Papier\n\n", asw1);
-        runRps(); // Calls function from rps.c
+        schere_stein_papier();
     }
     else {
         printf("Error: ungültige eingabe\n");
