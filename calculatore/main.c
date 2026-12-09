@@ -1,3 +1,89 @@
-//
-// Created by noebo on 09.12.2026.
-//
+#include <stdio.h>
+#include <windows.h>
+#include <conio.h>
+
+#include "rps.h"
+#include "nopt.h"
+#include "sopt.h"
+
+#define RESET   "\033[0m"
+#define BOLD    "\033[1m"
+#define CYAN    "\033[96m"
+#define YELLOW  "\033[93m"
+#define RED     "\033[91m"
+
+void enableColors() {
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD dwMode = 0;
+    GetConsoleMode(hOut, &dwMode);
+    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+    SetConsoleMode(hOut, dwMode);
+}
+
+int main(void) {
+    enableColors();
+    SetConsoleOutputCP(CP_UTF8);
+
+    printf("\n"
+               CYAN   " +-------------------------+\n"
+                      " | +---------------------+ |\n"
+                      " | |" RED BOLD "                0.00 " CYAN "| |    " BOLD "Willkommen zu SuperCalc Pro Max!" RESET "\n"
+               CYAN   " | +---------------------+ |    "RESET "================================\n"CYAN
+                      " |                         |\n"
+                      " | " YELLOW "[ AC ] [ +/- ] [%%] [/]" CYAN "  |\n"
+                      " |                         |    " RESET "Drücke Enter-Taste\n"
+               CYAN   " |  " YELLOW "[ 7 ] [ 8 ] [ 9 ] [*] " CYAN " |    " RESET "um fortzufahren...\n"
+               CYAN   " |                         |\n"
+                      " | " YELLOW " [ 4 ] [ 5 ] [ 6 ] [-] " CYAN " |\n"
+                      " |                         |\n"
+                      " | " YELLOW " [ 1 ] [ 2 ] [ 3 ] [+] " CYAN " |\n"
+                      " |                         |\n"
+                      " | " YELLOW "[    0    ] [  .  ] [=]" CYAN " |\n"
+                      " +-------------------------+" RESET "\n");
+    getchar();
+    system("cls");
+
+    printf("loading");
+    for (int i = 0; i < 12; i++) {
+        printf(".");
+        Sleep(100);
+    }
+
+    system("cls");
+
+    printf("\n\nWähle den Modus (1 oder 2):\n"
+           "[1] Mathematik\n"
+           "[2] Schere-Stein-Papier\n");
+    char asw1 = _getch();
+
+    system("cls");
+
+    if (asw1 == '1') {
+        printf("\n\n%c) Mathematik\n\n", asw1);
+        printf("Wähle:\n");
+        printf("[1] Standart Operationen\n");
+        printf("[2] Spezial Operationen\n");
+        char asw2 = _getch();
+
+        system("cls");
+
+        if (asw2 == '1') {
+            runNopt(); // Calls function from nopt.c
+        }
+        else if (asw2 == '2') {
+            runSopt(); // Calls function from sopt.c
+        }
+        else {
+            printf("Error: ungültige eingabe\n");
+        }
+    }
+    else if (asw1 == '2') {
+        printf("\n\n%c) Schere-Stein-Papier\n\n", asw1);
+        runRps(); // Calls function from rps.c
+    }
+    else {
+        printf("Error: ungültige eingabe\n");
+    }
+
+    return 0;
+}
