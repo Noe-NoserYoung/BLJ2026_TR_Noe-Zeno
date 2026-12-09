@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <windows.h>
-#include <conio.h>
 #include "rps.h"
 #include "nopt.h"
 #include "sopt.h"
@@ -50,19 +49,23 @@ int main(void) {
 
     system("cls");
 
+    char asw1;
     printf("\n\nWähle den Modus (1 oder 2):\n"
            "[1] Mathematik\n"
-           "[2] Schere-Stein-Papier\n");
-    char asw1 = _getch();
+           "[2] Schere-Stein-Papier\n"
+           "Auswahl: ");
+    scanf(" %c", &asw1); // Space before %c ignores leftover newlines
 
     system("cls");
 
     if (asw1 == '1') {
+        char asw2;
         printf("\n\n%c) Mathematik\n\n", asw1);
         printf("Wähle:\n");
         printf("[1] Standart Operationen\n");
-        printf("[2] Spezial Operationen\n");
-        char asw2 = _getch();
+        printf("[2] Spezial Operationen\n"
+               "Auswahl: ");
+        scanf(" %c", &asw2);
 
         system("cls");
 
@@ -70,11 +73,13 @@ int main(void) {
             runNopt();
         }
         else if (asw2 == '2') {
+            char asw3;
             printf("Spezial Operationen:\n");
             printf("[1] Potenz\n");
             printf("[2] Wurzel\n");
-            printf("[3] Fakultät\n");
-            char asw3 = _getch();
+            printf("[3] Fakultät\n"
+                   "Auswahl: ");
+            scanf(" %c", &asw3);
 
             system("cls");
 
