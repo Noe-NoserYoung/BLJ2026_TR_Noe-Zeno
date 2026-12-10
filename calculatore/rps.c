@@ -1,105 +1,101 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
+#include <conio.h>
 #include "rps.h"
 
-int siege = 0;
-int niederlagen = 0;
-int unentschieden = 0;
+#define TASTE_ESC 27
 
-// hier wird der Name zur Zahl ausgegeben
+// Gibt zu einer Zahl das passende Wort aus
 void zeige_wahl(int wahl) {
     if (wahl == 1) {
         printf("Schere");
     }
-    if (wahl == 2) {
+    else if (wahl == 2) {
         printf("Stein");
     }
-    if (wahl == 3) {
+    else {
         printf("Papier");
     }
+}
+
+// Wartet auf einen einzelnen Tastendruck (ohne Enter).
+// Rueckgabe: 1-3 = Wahl, 0 = ESC (zurueck), -1 = ungueltige Taste
+int lese_wahl(void) {
+    int taste = _getch();
+
+    // Sondertasten (Pfeile, F-Tasten) senden zwei Zeichen: das zweite verwerfen
+    if (taste == 0 || taste == 224) {
+        _getch();
+        return -1;
+    }
+
+    if (taste == TASTE_ESC) {
+        return 0;
+    }
+    if (taste >= '1' && taste <= '3') {
+        return taste - '0';
+    }
+    return -1;
 }
 
 void schere_stein_papier(void) {
     int spieler;
     int computer;
-    int eingabe_ok;
-    char zeichen;
 
-    // hier wird der Zufallsgenerator gestartet
+    // Zufallsgenerator starten
     srand(time(NULL));
 
-    while (1) {
+    // Startbildschirm anzeigen und erste Eingabe lesen
+    system("cls");
+    printf("=== Schere, Stein, Papier ===\n");
+    printf("1 = Schere, 2 = Stein, 3 = Papier, ESC = Zurueck\n");
+    printf("Deine Wahl: ");
+    spieler = lese_wahl();
 
-        // hier wird der Bildschirm mit Menue und Punktestand angezeigt
+    // Wiederholen, bis der Spieler ESC drueckt
+    while (spieler != 0) {
+
+        // Alte Runde loeschen
         system("cls");
         printf("=== Schere, Stein, Papier ===\n");
-        printf("Siege: %d, Niederlagen: %d, Unentschieden: %d\n\n",
-               siege, niederlagen, unentschieden);
-        printf("1 = Schere, 2 = Stein, 3 = Papier, 0 = Zurueck\n");
-        printf("Deine Wahl: ");
 
-        // hier wird die Eingabe des Spielers gelesen
-        eingabe_ok = scanf("%d", &spieler);
-
-        // hier wird geschaut, ob Buchstaben eingegeben wurden
-        if (eingabe_ok != 1) {
-            zeichen = getchar();
-            while (zeichen != '\n') {       // Rest der Zeile verwerfen
-                zeichen = getchar();
-            }
-            spieler = -1;
-        }
-
-        // hier wird geschaut, ob der Spieler zurueck will
-        if (spieler == 0) {
-            break;
-        }
-
-        // hier wird geschaut, ob die Zahl gueltig ist
-        if (spieler < 1) {
-            continue;
-        }
-        if (spieler > 3) {
-            continue;
-        }
-
-        // hier waehlt der Computer zufaellig
-        computer = rand() % 3 + 1;
-
-        // hier werden die Wahlen angezeigt
-        printf("\nDu: ");
-        zeige_wahl(spieler);
-        printf(" | Computer: ");
-        zeige_wahl(computer);
-        printf("\n");
-
-        // hier wird geschaut, wer gewinnt
-        if (spieler == computer) {
-            printf("Unentschieden!\n");
-            unentschieden++;
-        }
-        else if (spieler == 1 && computer == 3) {   // Schere schlaegt Papier
-            printf("Du gewinnst!\n");
-            siege++;
-        }
-        else if (spieler == 2 && computer == 1) {   // Stein schlaegt Schere
-            printf("Du gewinnst!\n");
-            siege++;
-        }
-        else if (spieler == 3 && computer == 2) {   // Papier schlaegt Stein
-            printf("Du gewinnst!\n");
-            siege++;
+        // Ungueltige Taste: Fehlermeldung, keine Runde
+        if (spieler < 1 || spieler > 3) {
+            printf("Fehler: Bitte 1, 2, 3 oder ESC druecken!\n");
         }
         else {
-            printf("Computer gewinnt!\n");
-            niederlagen++;
+            // Computer waehlt zufaellig
+            computer = rand() % 3 + 1;
+
+            // Beide Wahlen als Wort anzeigen
+            printf("Du: ");
+            zeige_wahl(spieler);
+            printf(" | Computer: ");
+            zeige_wahl(computer);
+            printf("\n");
+
+            // Gewinner ermitteln
+            if (spieler == computer) {
+                printf("Unentschieden!\n");
+            }
+            else if (spieler == 1 && computer == 3) {   // Schere schlaegt Papier
+                printf("Du gewinnst!\n");
+            }
+            else if (spieler == 2 && computer == 1) {   // Stein schlaegt Schere
+                printf("Du gewinnst!\n");
+            }
+            else if (spieler == 3 && computer == 2) {   // Papier schlaegt Stein
+                printf("Du gewinnst!\n");
+            }
+            else {
+                printf("Computer gewinnt!\n");
+            }
         }
 
-        // hier wird gewartet, damit man das Ergebnis lesen kann
-        system("pause");
+        // Menue erneut anzeigen und naechste Eingabe lesen
+        printf("\n1 = Schere, 2 = Stein, 3 = Papier, ESC = Zurueck\n");
+        printf("Deine Wahl: ");
+        spieler = lese_wahl();
     }
-
-    // hier wird der Bildschirm beim Verlassen geleert
-    system("cls");
 }
