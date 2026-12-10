@@ -123,5 +123,6 @@ int main(void) {
 
     printf("\nDrücke eine beliebige Taste zum Beenden...");
     _getch(); // wartet auf genau einen Tastendruck, ohne Enter
+    main();
     return 0;
 }

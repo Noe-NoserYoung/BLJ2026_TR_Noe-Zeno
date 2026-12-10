@@ -4,7 +4,7 @@ void runNopt(void) {
     double firstNum, secondNum, result;
     char op;
 
-    printf("Enter calculation [+, -, *, /](mit ' ' getrennt): ");
+    printf("Enter calculation [+, -, *, /]: ");
 
     // Reads two numbers and the operator in between (ignores whitespace)
     if (scanf("%lf %c %lf", &firstNum, &op, &secondNum) != 3) {
@@ -16,17 +16,17 @@ void runNopt(void) {
     switch (op) {
         case '+':
             result = firstNum + secondNum;
-            printf("= %g\n", result);
+            printf(" %lf\n%c%lf\n____________________\n= %g\n", firstNum, op, secondNum, result);
             break;
 
         case '-':
             result = firstNum - secondNum;
-            printf("= %g\n", result);
+            printf(" %lf\n%c%lf\n____________________\n= %g\n", firstNum, op, secondNum, result);
             break;
 
         case '*':
             result = firstNum * secondNum;
-            printf("= %g\n", result);
+            printf(" %lf\n%c%lf\n____________________\n= %g\n", firstNum, op, secondNum, result);
             break;
 
         case '/':
@@ -35,7 +35,7 @@ void runNopt(void) {
                 return;
             }
             result = firstNum / secondNum;
-            printf("= %g\n", result);
+            printf(" %lf\n%c%lf\n____________________\n= %g\n", firstNum, op, secondNum, result);
             break;
 
         default:
