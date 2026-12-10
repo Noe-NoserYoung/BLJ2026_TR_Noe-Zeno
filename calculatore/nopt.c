@@ -6,10 +6,9 @@ void runNopt(void) {
 
     printf("Enter calculation [+, -, *, /]: ");
 
-    // Reads two numbers and the operator in between (ignores whitespace)
     if (scanf("%lf %c %lf", &firstNum, &op, &secondNum) != 3) {
         printf("Invalid input format.\n");
-        while (getchar() != '\n'); // Clears invalid input from buffer
+        while (getchar() != '\n');
         return;
     }
 
