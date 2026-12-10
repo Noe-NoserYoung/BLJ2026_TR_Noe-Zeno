@@ -2,7 +2,6 @@
 #include <windows.h>
 #include <conio.h>
 
-#include "animation.h"
 #include "rps.h"
 #include "nopt.h"
 #include "sopt.h"
@@ -56,7 +55,6 @@ int main(void) {
     printf("\n\nWähle den Modus:\n"
            "[1] Mathematik\n"
            "[2] Schere-Stein-Papier\n"
-           "[3] Cool Animation\n"
            "Auswahl: ");
     scanf(" %c", &asw1);
 
@@ -119,9 +117,6 @@ int main(void) {
     else if (asw1 == '2') {
         printf("\n\n%c) Schere-Stein-Papier\n\n", asw1);
         schere_stein_papier();
-    }
-    else if (asw1 == '3') {
-        animation();
     }
     else {
         printf("Error: ungültige eingabe\n");
