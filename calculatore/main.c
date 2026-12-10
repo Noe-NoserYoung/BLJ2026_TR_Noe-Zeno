@@ -105,7 +105,7 @@ int main(void) {
             SILVER "            ``----.._____,,----'" RESET "\n");
 
 
-    char enterkey = getchar();
+    char enterkey = _getch();
     system("cls");
 
     printf("loading");
@@ -187,8 +187,9 @@ int main(void) {
         printf("Error: ungültige eingabe\n");
     }
 
-    printf("\nDrücke eine beliebige Taste zum Beenden...");
+    printf("\nDrücke eine beliebige Taste zum Beenden...\n");
     _getch();
+    system("cls");
     main();
     return 0;
 }
