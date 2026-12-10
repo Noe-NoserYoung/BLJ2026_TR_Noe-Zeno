@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <windows.h>
 #include <conio.h>
+
+#include "animation.h"
 #include "rps.h"
 #include "nopt.h"
 #include "sopt.h"
@@ -51,11 +53,12 @@ int main(void) {
     system("cls");
 
     char asw1;
-    printf("\n\nWähle den Modus (1 oder 2):\n"
+    printf("\n\nWähle den Modus:\n"
            "[1] Mathematik\n"
            "[2] Schere-Stein-Papier\n"
+           "[3] Cool Animation\n"
            "Auswahl: ");
-    scanf(" %c", &asw1); // Space before %c ignores leftover newlines
+    scanf(" %c", &asw1);
 
     system("cls");
 
@@ -117,12 +120,15 @@ int main(void) {
         printf("\n\n%c) Schere-Stein-Papier\n\n", asw1);
         schere_stein_papier();
     }
+    else if (asw1 == '3') {
+        animation();
+    }
     else {
         printf("Error: ungültige eingabe\n");
     }
 
     printf("\nDrücke eine beliebige Taste zum Beenden...");
-    _getch(); // wartet auf genau einen Tastendruck, ohne Enter
+    _getch();
     main();
     return 0;
 }
