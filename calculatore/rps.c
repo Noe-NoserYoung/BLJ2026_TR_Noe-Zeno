@@ -14,7 +14,7 @@ void zeige_wahl(int wahl) {
     else if (wahl == 2) {
         printf("Stein");
     }
-    else {
+    else if ( wahl == 3) {
         printf("Papier");
     }
 }
@@ -25,8 +25,8 @@ int lese_wahl(void) {
     int taste = _getch();
 
     // Sondertasten (Pfeile, F-Tasten) senden zwei Zeichen: das zweite verwerfen
-    if (taste == 0 || taste == 224) {
-        _getch();
+    if (taste == 0 || taste == 224) {   //sorgt dafür das tasten wie zb pfeiltasten und f1-24 ins del home end pgu pgd
+        _getch(); //liest taste
         return -1;
     }
 
