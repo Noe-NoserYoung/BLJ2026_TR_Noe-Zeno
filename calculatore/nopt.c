@@ -2,8 +2,5 @@
 #include "nopt.h"
 
 void runNopt(void) {
-   
-
-
 
 }
