@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <windows.h>
+#include <conio.h>
 #include "rps.h"
 #include "nopt.h"
 #include "sopt.h"
@@ -120,5 +121,7 @@ int main(void) {
         printf("Error: ungültige eingabe\n");
     }
 
+    printf("\nDrücke eine beliebige Taste zum Beenden...");
+    _getch(); // wartet auf genau einen Tastendruck, ohne Enter
     return 0;
 }

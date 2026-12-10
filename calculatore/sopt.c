@@ -18,6 +18,8 @@ double potenz(double basis, int exponent) {
         return 1.0 / ergebnis;
     }
     return ergebnis;
+
+
 }
 
 double wurzel(double x) {
