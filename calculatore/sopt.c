@@ -2,27 +2,31 @@
 #include <stdio.h>
 #include "sopt.h"
 
+// hier wird basis hoch exponent gerechnet (auch negative Exponenten)
 double potenz(double basis, int exponent) {
     double ergebnis = 1.0;
     int n = exponent;
 
+    // hier wird ein negativer Exponent positiv gemacht
     if (n < 0) {
         n = -n;
     }
 
+    // hier wird n-mal mit der Basis multipliziert
     for (int i = 0; i < n; i++) {
-        ergebnis *= basis;
+        ergebnis = ergebnis * basis;
     }
 
+    // hier wird bei negativem Exponenten der Kehrwert genommen
     if (exponent < 0) {
         return 1.0 / ergebnis;
     }
     return ergebnis;
-
-
 }
 
+// hier wird die Wurzel berechnet (Heron-Verfahren)
 double wurzel(double x) {
+    // hier werden die Sonderfaelle geprueft
     if (x < 0) {
         return -1.0;
     }
@@ -30,6 +34,7 @@ double wurzel(double x) {
         return 0.0;
     }
 
+    // hier wird die Schaetzung 100-mal verbessert
     double schaetzung = x;
     for (int i = 0; i < 100; i++) {
         schaetzung = (schaetzung + x / schaetzung) / 2.0;
@@ -37,81 +42,53 @@ double wurzel(double x) {
     return schaetzung;
 }
 
-// ---------- Hilfsfunktionen fuer Kommazahlen (ohne math.h) ----------
-
-static double meine_exp(double x) {
-    double s = 1, t = 1;
-    int k = 0;
-    while (x > 0.5 || x < -0.5) { x /= 2; k++; }
-    for (int i = 1; i < 25; i++) { t *= x / i; s += t; }
-    while (k--) s *= s;
-    return s;
-}
-
-static double mein_ln(double x) {
-    int k = 0;
-    while (x >= 2) { x /= 2; k++; }
-    while (x < 1)  { x *= 2; k--; }
-    double z = (x - 1) / (x + 1), z2 = z * z, t = z, s = 0;
-    for (int i = 1; i < 60; i += 2) { s += t / i; t *= z2; }
-    return k * 0.693147180559945 + 2 * s;
-}
-
-// ---------- Fakultaet: ganze Zahlen und Kommazahlen, plus und minus ----------
-
+// hier wird die Fakultaet berechnet (nur ganze Zahlen ab 0)
 void fakultaet(double x) {
-    if (x > 1754 || x < -1754) {
-        printf("Fehler: Zahl ausserhalb des Bereichs (-1754 bis 1754)\n");
+    int n;
+
+    // hier wird geschaut, ob die Zahl negativ ist
+    if (x < 0) {
+        printf("Fehler: Keine negativen Zahlen moeglich\n");
         return;
     }
 
-    int ist_ganz = (x == (long long)x);
-
-    // ganze Zahlen, auch negative: (-n)! = -(n!)
-    if (ist_ganz) {
-        int original = (int)x;
-        int n = original;
-        const char *vorzeichen = "";
-
-        if (n < 0) {
-            n = -n;
-            vorzeichen = "-";
-        }
-
-        if (n <= 20) {
-            long long ergebnis = 1;
-            for (int i = 2; i <= n; i++) {
-                ergebnis *= i;
-            }
-            printf("%d! = %s%lld\n", original, vorzeichen, ergebnis);
-        }
-        else if (n <= 170) {
-            double ergebnis = 1.0;
-            for (int i = 2; i <= n; i++) {
-                ergebnis *= i;
-            }
-            printf("%d! = %s%.14e (gerundet)\n", original, vorzeichen, ergebnis);
-        }
-        else {
-            long double ergebnis = 1.0L;
-            for (int i = 2; i <= n; i++) {
-                ergebnis *= i;
-            }
-            printf("%d! = %s%.17Le (gerundet)\n", original, vorzeichen, ergebnis);
-        }
+    // hier wird geschaut, ob die Zahl zu gross ist
+    if (x > 1754) {
+        printf("Fehler: Zahl ausserhalb des Bereichs (0 bis 1754)\n");
         return;
     }
 
-    // Kommazahlen (positiv und negativ) ueber die Gamma-Funktion
-    if (x > 170) {
-        printf("Fehler: Kommazahlen maximal bis 170\n");
+    // hier wird geschaut, ob die Zahl ganz ist
+    if (x != (long long)x) {
+        printf("Fehler: Nur ganze Zahlen moeglich\n");
         return;
     }
 
-    double t = x + 1, nenner = 1;          // x! = Gamma(x+1)
-    while (t < 20) { nenner *= t; t++; }   // Gamma(t) = Gamma(t+1) / t
+    n = (int)x;
+    printf("%d! = ", n);
 
-    double lg = (t - 0.5) * mein_ln(t) - t + 0.918938533204673
-              + 1 / (12 * t) - 1 / (360 * t * t * t);   // Stirling
-    printf("%g! = %.8g\n", x, meine_exp(lg) / nenner);
+    // hier wird bis 20 exakt gerechnet (passt in long long)
+    if (n <= 20) {
+        long long ergebnis = 1;
+        for (int i = 2; i <= n; i++) {
+            ergebnis = ergebnis * i;
+        }
+        printf("%lld\n", ergebnis);
+    }
+    // hier wird bis 170 mit double gerechnet (gerundet)
+    else if (n <= 170) {
+        double ergebnis = 1.0;
+        for (int i = 2; i <= n; i++) {
+            ergebnis = ergebnis * i;
+        }
+        printf("%.14e (gerundet)\n", ergebnis);
+    }
+    // hier wird ab 171 mit long double gerechnet (gerundet)
+    else {
+        long double ergebnis = 1.0L;
+        for (int i = 2; i <= n; i++) {
+            ergebnis = ergebnis * i;
+        }
+        printf("%.17Le (gerundet)\n", ergebnis);
+    }
 }
