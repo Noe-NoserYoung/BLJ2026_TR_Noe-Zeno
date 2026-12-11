@@ -57,9 +57,24 @@ void enableColors() {
     SetConsoleMode(hOut, dwMode);
 }
 
+void setConsoleSize(int cols, int rows) {
+    // 1. ANSI-Support für Windows-Konsole aktivieren (wichtig für ältere/klassische Konsolen)
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD dwMode = 0;
+    GetConsoleMode(hOut, &dwMode);
+    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+    SetConsoleMode(hOut, dwMode);
+
+    // 2. Fenstergröße per ANSI-Sequenz setzen: ESC [ 8 ; Zeilen ; Spalten t
+    printf("\x1b[8;%d;%dt", rows, cols);
+    fflush(stdout);
+}
+
 int main(void) {
     enableColors();
     SetConsoleOutputCP(CP_UTF8);
+    setConsoleSize(150, 50);
+
 
     // Taschenrechner-Gehäuse (silber), Display (grünes LCD), Tasten nach Funktion eingefärbt,
     // rechts "Enter to continue" mit Farbverlauf (Feuer -> Neon)
