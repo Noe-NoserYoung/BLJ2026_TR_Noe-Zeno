@@ -58,13 +58,6 @@ void enableColors() {
 }
 
 void setConsoleSize(int cols, int rows) {
-    // 1. ANSI-Support für Windows-Konsole aktivieren (wichtig für ältere/klassische Konsolen)
-    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
-    DWORD dwMode = 0;
-    GetConsoleMode(hOut, &dwMode);
-    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
-    SetConsoleMode(hOut, dwMode);
-
     // 2. Fenstergröße per ANSI-Sequenz setzen: ESC [ 8 ; Zeilen ; Spalten t
     printf("\x1b[8;%d;%dt", rows, cols);
     fflush(stdout);
