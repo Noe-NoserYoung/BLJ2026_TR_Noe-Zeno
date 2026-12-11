@@ -44,7 +44,7 @@ void schere_stein_papier(void) {
     int computer;
 
     // Zufallsgenerator starten
-    srand(time(NULL));
+    srand(time(NULL));33;
 
     // Startbildschirm anzeigen und erste Eingabe lesen
     system("cls");
