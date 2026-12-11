@@ -2,10 +2,12 @@
 #include <windows.h>
 #include <conio.h>
 
+// Custom header files for Rock-Paper-Scissors, standard math, and special math operations
 #include "rps.h"
 #include "nopt.h"
 #include "sopt.h"
 
+// Standard ANSI escape codes for text formatting and basic bright colors
 #define RESET   "\033[0m"
 #define BOLD    "\033[1m"
 #define CYAN    "\033[96m"
@@ -16,16 +18,16 @@
 #define MAGENTA "\033[95m"
 #define WHITE   "\033[97m"
 
-// 256-Farben (38;5;N = Textfarbe, 48;5;N = Hintergrund)
-#define SILVER  "\033[38;5;250m"                 // Gehäuse
-#define STEEL   "\033[38;5;244m"                 // Display-Rahmen
-#define KEY     "\033[38;5;240m"                 // Tasten-Umrandung
-#define ORANGE  "\033[38;5;208m"                 // Rechen-Operatoren
-#define TIRED   "\033[38;5;160m"                 // TI-Logo
-#define LCD     "\033[38;5;46m\033[48;5;22m"     // LCD: hellgrün auf dunkelgrün
-#define LCDDIM  "\033[38;5;34m\033[48;5;22m"
+// 256-color ANSI codes (38;5;N = foreground color, 48;5;N = background color)
+#define SILVER  "\033[38;5;250m"                 // Calculator casing
+#define STEEL   "\033[38;5;244m"                 // Screen bezel
+#define KEY     "\033[38;5;240m"                 // Button borders
+#define ORANGE  "\033[38;5;208m"                 // Arithmetic operators
+#define TIRED   "\033[38;5;160m"                 // Texas Instruments logo
+#define LCD     "\033[38;5;46m\033[48;5;22m"     // Active LCD screen (bright green on dark green)
+#define LCDDIM  "\033[38;5;34m\033[48;5;22m"     // Dimmed LCD divider lines
 
-// Farbverlauf "Enter to" (Feuer: rot -> gelb)
+// Color gradient for "Enter to" ASCII banner (Fire: red -> yellow)
 #define F1 "\033[38;5;196m"
 #define F2 "\033[38;5;202m"
 #define F3 "\033[38;5;208m"
@@ -35,7 +37,7 @@
 #define F7 "\033[38;5;227m"
 #define F8 "\033[38;5;229m"
 
-// Farbverlauf "continue" (Neon: cyan -> blau -> pink)
+// Color gradient for "continue" ASCII banner (Neon: cyan -> blue -> pink)
 #define N1 "\033[38;5;51m"
 #define N2 "\033[38;5;45m"
 #define N3 "\033[38;5;39m"
@@ -45,32 +47,32 @@
 #define N7 "\033[38;5;129m"
 #define N8 "\033[38;5;201m"
 
-// Tastenreihen oben/unten
+// Reusable macros for the top and bottom borders of a 5-button calculator row
 #define KEYTOP SILVER "|  " KEY ".-----, .-----, .-----, .-----, .-----," SILVER "  |\n"
 #define KEYBOT SILVER "|  " KEY "`-----' `-----' `-----' `-----' `-----'" SILVER "  |\n"
 
+// Enables ANSI escape sequence processing in the Windows console
 void enableColors() {
-    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
-    DWORD dwMode = 0;
-    GetConsoleMode(hOut, &dwMode);
-    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);          //Handle = Art zugriffsschlüssel --- holt sich zugriff auf die standartausgabe (konsole)
+    DWORD dwMode = 0;                                       //DWARD = win datentyp = unsigned long
+    GetConsoleMode(hOut, &dwMode);                          //Liest die aktuell aktiven Einstellungen
+    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;           //bitweise ODER-Zuweisung
     SetConsoleMode(hOut, dwMode);
 }
 
+// Resizes the terminal window using ANSI escape sequences (rows x columns)
 void setConsoleSize(int cols, int rows) {
-    // 2. Fenstergröße per ANSI-Sequenz setzen: ESC [ 8 ; Zeilen ; Spalten t
     printf("\x1b[8;%d;%dt", rows, cols);
-    fflush(stdout);
+    fflush(stdout);                                         //leert den Ausgabe-Zwischenspeicher sofort
 }
 
 int main(void) {
+    // Initialize terminal settings: enable ANSI colors, set UTF-8 encoding, and resize window
     enableColors();
     SetConsoleOutputCP(CP_UTF8);
     setConsoleSize(150, 50);
 
-
-    // Taschenrechner-Gehäuse (silber), Display (grünes LCD), Tasten nach Funktion eingefärbt,
-    // rechts "Enter to continue" mit Farbverlauf (Feuer -> Neon)
+    // Render the splash screen: ASCII TI-86 calculator on the left, "Enter to continue" banner on the right
     printf( SILVER " .------------------------------------------,\n"
             SILVER "| " STEEL ".---------------------------------------," SILVER " |\n"
             SILVER "| " STEEL "| " TIRED BOLD "_~_" RESET STEEL "                                   |" SILVER " |\n"
@@ -112,10 +114,11 @@ int main(void) {
             SILVER "      `--.__                    ___.--'\n"
             SILVER "            ``----.._____,,----'" RESET "\n");
 
-
+    // Wait for any key press before proceeding
     char enterkey = _getch();
     system("cls");
 
+    // Display a 1.2-second loading animation
     printf("loading");
     for (int i = 0; i < 12; i++) {
         printf(".");
@@ -124,6 +127,7 @@ int main(void) {
 
     system("cls");
 
+    // Main menu: select between Calculator mode and Rock-Paper-Scissors
     char asw1;
     printf("\n\nWähle den Modus:\n"
            "[1] Mathematik\n"
@@ -133,6 +137,7 @@ int main(void) {
 
     system("cls");
 
+    // Branch 1: Mathematics mode
     if (asw1 == '1') {
         char asw2;
         printf(CYAN "\n\n%c) Mathematik\n\n" RESET, asw1);
@@ -144,9 +149,11 @@ int main(void) {
 
         system("cls");
 
+        // Sub-branch 1.1: Standard operations (handled externally in nopt.h)
         if (asw2 == '1') {
             runNopt();
         }
+        // Sub-branch 1.2: Special operations (power, square root, factorial)
         else if (asw2 == '2') {
             char asw3;
             printf("Spezial Operationen:\n");
@@ -158,6 +165,7 @@ int main(void) {
 
             system("cls");
 
+            // Power calculation: base^exponent
             if (asw3 == '1') {
                 double basis;
                 int exponent;
@@ -167,8 +175,7 @@ int main(void) {
                 scanf("%d", &exponent);
                 printf("Ergebnis: %.2lf\n", potenz(basis, exponent));
             }
-
-
+            // Square root calculation (returns -1.0 on invalid/negative input)
             else if (asw3 == '2') {
                 double x;
                 printf("Zahl eingeben: ");
@@ -180,17 +187,7 @@ int main(void) {
                     printf("Ergebnis: %.2lf\n", ergebnis);
                 }
             }
-
-            /*
-             else if (asw3 == '2') {
-            double x;
-            printf("Zahl eingeben: ");
-            scanf("%lf", &x);
-            printf("Ergebnis: %.2lf\n", wurzel(x));
-            }
-            */
-
-
+            // Factorial calculation
             else if (asw3 == '3') {
                 double x;
                 printf("Zahl eingeben: ");
@@ -205,6 +202,7 @@ int main(void) {
             printf("Error: ungültige eingabe\n");
         }
     }
+    // Branch 2: Rock-Paper-Scissors game mode (handled externally in rps.h)
     else if (asw1 == '2') {
         printf("\n\n%c) Schere-Stein-Papier\n\n", asw1);
         schere_stein_papier();
@@ -213,6 +211,7 @@ int main(void) {
         printf("Error: ungültige eingabe\n");
     }
 
+    // Pause before clearing screen and restarting the program recursively
     printf("\nDrücke eine beliebige Taste zum Beenden...\n");
     _getch();
     system("cls");
