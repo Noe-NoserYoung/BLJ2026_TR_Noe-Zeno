@@ -159,12 +159,30 @@ int main(void) {
                 scanf("%d", &exponent);
                 printf("Ergebnis: %.2lf\n", potenz(basis, exponent));
             }
+
+
             else if (asw3 == '2') {
                 double x;
                 printf("Zahl eingeben: ");
                 scanf("%lf", &x);
-                printf("Ergebnis: %.2lf\n", wurzel(x));
+
+                double ergebnis = wurzel(x);
+
+                if (ergebnis != -1.0) {
+                    printf("Ergebnis: %.2lf\n", ergebnis);
+                }
             }
+
+            /*
+             else if (asw3 == '2') {
+            double x;
+            printf("Zahl eingeben: ");
+            scanf("%lf", &x);
+            printf("Ergebnis: %.2lf\n", wurzel(x));
+            }
+            */
+
+
             else if (asw3 == '3') {
                 double x;
                 printf("Zahl eingeben: ");

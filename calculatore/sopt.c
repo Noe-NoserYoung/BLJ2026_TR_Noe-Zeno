@@ -28,10 +28,12 @@ double potenz(double basis, int exponent) {
 double wurzel(double x) {
     // hier werden die Sonderfaelle geprueft
     if (x < 0) {
-        return -1.0;
+        printf("Zahl muss 1 oder höher sein");
+        return -1;
     }
     if (x == 0) {
-        return 0.0;
+        printf("Zahl muss 1 oder höher sein");
+        return -1;
     }
 
     // hier wird die Schaetzung 100-mal verbessert
